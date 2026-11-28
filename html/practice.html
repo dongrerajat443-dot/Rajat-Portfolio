@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive JavaScript Lab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2f5fc;
+      --card: #fff;
+      --ink: #17213a;
+      --muted: #65718a;
+      --line: #e0e6f2;
+      --accent: #5146e5;
+      --soft: #eef0ff;
+      --good: #16834a;
+      --bad: #c33232;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 8% 0%, #dfe7ff 0, transparent 32%),
+        radial-gradient(ellipse at 95% 15%, #d9f8ed 0, transparent 26%),
+        var(--page);
+      transition: background .2s, color .2s;
+    }
+
+    body.dark-mode {
+      color-scheme: dark;
+      --page: #111827;
+      --card: #1d2738;
+      --ink: #edf2fa;
+      --muted: #b1bdce;
+      --line: #3a4659;
+      --accent: #a5adff;
+      --soft: #303955;
+      --good: #63db97;
+      --bad: #ff8181;
+      background: var(--page);
+    }
+
+    .page { max-width: 1180px; margin: auto; padding: 36px 22px 64px; }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      padding: 34px 38px;
+      border-radius: 24px;
+      color: white;
+      background: linear-gradient(120deg, #18264e, #4540ab 58%, #7654d9);
+      box-shadow: 0 18px 50px #313c7c33;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -52px;
+      top: -130px;
+      border: 1px solid #ffffff44;
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px #ffffff0c, 0 0 0 58px #ffffff0a;
+    }
+
+    .eyebrow {
+      color: #c9d0ff;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 7px 0 8px;
+      color: white;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    header p { max-width: 690px; margin-bottom: 0; color: #e1e6ff; }
+
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+
+    .metric {
+      padding: 16px 18px;
+      border: 1px solid #e1e7f4;
+      border-radius: 15px;
+      background: #ffffffdb;
+      box-shadow: 0 8px 22px #25345b0d;
+    }
+
+    .metric-label {
+      display: block;
+      color: #65718a;
+      font-size: .77rem;
+      font-weight: 750;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      display: block;
+      margin: 3px 0 0;
+      color: #27336a;
+      font-size: 1.8rem;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric small { color: #65718a; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid #e3e8f2;
+      border-top: 4px solid #5146e5;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 10px 30px #2635540c;
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px #26355416;
+    }
+
+    .card.wide { grid-column: 1 / -1; }
+    .card:nth-child(1) { border-top-color: #25a66a; }
+    .card:nth-child(2) { border-top-color: #4388ee; }
+    .card:nth-child(3) { border-top-color: #e29a2d; }
+    .card:nth-child(4) { border-top-color: #9a62df; }
+    .card:nth-child(5) { border-top-color: #e35f88; }
+    .card:nth-child(6) { border-top-color: #22a99a; }
+    .card:nth-child(7) { border-top-color: #477fe2; }
+    .card:nth-child(8) { border-top-color: #e08b39; }
+    .card:nth-child(9) { border-top-color: #54a66d; }
+    .card:nth-child(10) { border-top-color: #7959d5; }
+
+    .card h2 { margin: 0 0 5px; color: #202c4b; font-size: 1.15rem; }
+    body.dark-mode .card h2 { color: var(--ink); }
+
+    .description { min-height: 2.8em; margin: 0 0 18px; color: var(--muted); font-size: .92rem; }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+    button, input { font: inherit; }
+
+    button {
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 9px;
+      color: white;
+      background: linear-gradient(135deg, #5b52ea, #483dc8);
+      box-shadow: 0 4px 10px #5146e52b;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { filter: brightness(.94); }
+    button.secondary { color: #3b3e85; background: #eef0ff; box-shadow: none; }
+    button.danger { background: linear-gradient(135deg, #e45862, #c6384a); }
+
+    button:focus-visible,
+    input:focus-visible,
+    .gallery-item:focus-visible {
+      outline: 3px solid #f0a52a;
+      outline-offset: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid #d8deec;
+      border-radius: 9px;
+      color: var(--ink);
+      background: var(--card);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; margin-bottom: 5px; font-weight: 650; }
+    .error { display: block; min-height: 1.25em; color: var(--bad); font-size: .85rem; }
+    .status { min-height: 1.5em; margin: 12px 0 0; color: var(--good); font-weight: 700; }
+
+    .counter {
+      margin: 12px 0 16px;
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter.positive { color: var(--good); }
+    .counter.negative { color: var(--bad); }
+    .counter.zero { color: var(--muted); }
+    .note { margin: 12px 0 0; color: var(--muted); font-size: .82rem; }
+
+    .strength {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      font-size: .87rem;
+      font-weight: 750;
+    }
+
+    .strength.weak { color: var(--bad); }
+    .strength.medium { color: #a66300; }
+    .strength.strong { color: var(--good); }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checks li {
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .checks li.met { color: var(--good); border-color: var(--good); }
+
+    .nested {
+      display: grid;
+      place-items: center;
+      min-height: 150px;
+      padding: 14px;
+      border: 2px solid #7b83eb;
+      border-radius: 14px;
+      background: #eceeff;
+      color: #22264c;
+      box-shadow: inset 0 0 0 1px #ffffffaa;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nested.parent {
+      width: 82%;
+      min-height: 110px;
+      margin-top: 10px;
+      border-color: #38a889;
+      background: #e4f7f0;
+      color: #174b3f;
+    }
+
+    .nested.child {
+      width: 78%;
+      min-height: 68px;
+      border-color: #e1a844;
+      background: #fff2d9;
+      color: #694614;
+    }
+
+    .console-output {
+      max-height: 140px;
+      overflow: auto;
+      margin: 13px 0 0;
+      padding-left: 24px;
+      color: var(--muted);
+      font: .82rem/1.5 ui-monospace, Consolas, monospace;
+    }
+
+    .todo-form { display: flex; gap: 8px; }
+    .todo-form input { flex: 1; }
+
+    .task-list {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .task-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .task-text { flex: 1; overflow-wrap: anywhere; }
+    .task-list li.completed .task-text { color: var(--muted); text-decoration: line-through; }
+    .task-list button { padding: 6px 9px; font-size: .8rem; }
+
+    .shortcut-hints {
+      display: grid;
+      gap: 7px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    kbd {
+      padding: 2px 6px;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: var(--page);
+      color: var(--ink);
+      font: .8rem ui-monospace, monospace;
+    }
+
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+    .gallery-item {
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--soft);
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .gallery-item:hover { transform: scale(1.025); box-shadow: 0 7px 18px #17213a2a; }
+    .gallery-item img { display: block; width: 100%; height: 120px; object-fit: cover; }
+
+    dialog {
+      width: min(760px, calc(100% - 28px));
+      max-width: none;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 20px 70px #0007;
+    }
+
+    dialog::backdrop { background: #08101dcc; }
+
+    .preview-image {
+      display: block;
+      max-width: 100%;
+      max-height: 65vh;
+      margin: auto;
+      border-radius: 9px;
+      object-fit: contain;
+    }
+
+    .preview-caption { margin: 10px 0; color: var(--muted); text-align: center; }
+    .preview-controls { display: flex; justify-content: space-between; gap: 10px; }
+
+    .drag-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .drop-zone {
+      min-height: 180px;
+      padding: 12px;
+      border: 2px dashed var(--line);
+      border-radius: 13px;
+      background: color-mix(in srgb, var(--soft) 48%, var(--card));
+      transition: background .15s, border-color .15s;
+    }
+
+    .drop-zone.over { border-color: var(--accent); background: var(--soft); }
+
+    .zone-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 11px;
+      font-size: .95rem;
+    }
+
+    .zone-count { color: var(--muted); font-weight: 500; }
+    .drag-boxes { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; }
+
+    .drag-box {
+      padding: 9px 12px;
+      background: linear-gradient(135deg, #7864df, #5344bd);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .drag-box:active { cursor: grabbing; }
+    .drag-box.dragging { opacity: .45; }
+
+    #gameArea {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eef2ff, #e8f5f2);
+    }
+
+    #gameBox {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #6756cc;
+      box-shadow: 0 4px 12px #312e8166;
+    }
+
+    #gamePosition {
+      display: inline-block;
+      margin: 10px 0 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #edf0ff;
+      color: #42429b;
+      font-size: .82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    footer { margin-top: 22px; color: var(--muted); text-align: center; font-size: .85rem; }
+
+    body.dark-mode .metric { border-color: var(--line); background: #1d2738; }
+    body.dark-mode .metric strong,
+    body.dark-mode .card h2 { color: var(--ink); }
+    body.dark-mode .metric-label,
+    body.dark-mode .metric small,
+    body.dark-mode .description { color: var(--muted); }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card.wide { grid-column: auto; }
+      .gallery-item img { height: 100px; }
+      .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      header { padding: 28px 24px; }
+    }
+
+    @media (max-width: 460px) {
+      .page { padding: 28px 14px 44px; }
+      .card { padding: 17px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .drag-board { grid-template-columns: 1fr; }
+      .overview { gap: 8px; }
+      .metric { padding: 12px; }
+      .metric strong { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">JavaScript · DOM events · Forms</div>
+      <h1>Interactive JavaScript Lab</h1>
+      <p>Ten hands-on exercises covering events, state, forms and browser APIs. Explore each demo and watch the live activity summary update as you interact.</p>
+    </header>
+
+    <section class="overview" aria-label="Live exercise summary">
+      <div class="metric">
+        <span class="metric-label">Interactive labs</span>
+        <strong>10</strong>
+        <small>One page · no setup</small>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Counter value</span>
+        <strong id="metricCounter">0</strong>
+        <small>Updates with Q1</small>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Tasks created</span>
+        <strong id="metricTasks">0</strong>
+        <small><span id="metricCompleted">0</span> completed</small>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Boxes in Zone B</span>
+        <strong id="metricMoved">0 / 5</strong>
+        <small>Drag and drop progress</small>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="q1-title">
+        <h2 id="q1-title">Q1 · Smart Counter</h2>
+        <p class="description">Increase, decrease and reset. The value cannot go below zero.</p>
+        <div id="counterValue" class="counter zero" aria-live="polite">0</div>
+        <div class="row">
+          <button id="increaseButton" type="button">Increase</button>
+          <button id="decreaseButton" class="secondary" type="button">Decrease</button>
+          <button id="resetButton" class="secondary" type="button">Reset</button>
+        </div>
+        <p class="note">Positive values turn green. Decrease stops at zero, so a negative value cannot be reached from these controls.</p>
+      </section>
+
+      <section class="card" aria-labelledby="q2-title">
+        <h2 id="q2-title">Q2 · Keyboard Event Game</h2>
+        <p class="description">Use the arrow keys to move the square. It stays inside the play area.</p>
+        <div id="gameArea">
+          <div id="gameBox" aria-label="Movable box"></div>
+        </div>
+        <p id="gamePosition" aria-live="polite">Position: 0, 0</p>
+        <p class="note">Move with <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></p>
+      </section>
+
+      <section class="card" aria-labelledby="q3-title">
+        <h2 id="q3-title">Q3 · Double Click Detection</h2>
+        <p class="description">A short delay lets the page tell a single click from a double click.</p>
+        <button id="clickDetectButton" type="button">Click me</button>
+        <p id="clickResult" class="status" aria-live="polite">Click the button to try it.</p>
+      </section>
+
+      <section class="card" aria-labelledby="q4-title">
+        <h2 id="q4-title">Q4 · Password Strength Checker</h2>
+        <p class="description">Strength updates as you type, based on character variety and length.</p>
+        <label class="field" for="strengthPassword">Password
+          <input id="strengthPassword" type="password" autocomplete="new-password" placeholder="Try a password">
+        </label>
+        <span id="strengthResult" class="strength weak" aria-live="polite">Weak</span>
+        <ul id="strengthChecks" class="checks" aria-label="Password character checks">
+          <li data-rule="upper">Uppercase</li>
+          <li data-rule="lower">Lowercase</li>
+          <li data-rule="number">Number</li>
+          <li data-rule="special">Special character</li>
+          <li data-rule="length">8+ characters</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="q5-title">
+        <h2 id="q5-title">Q5 · Form Validation</h2>
+        <p class="description">Every field is checked on submit, with its own error message.</p>
+        <form id="registrationForm" novalidate>
+          <div class="field">
+            <label for="regName">Name</label>
+            <input id="regName" name="name" type="text" autocomplete="name">
+            <span id="nameError" class="error"></span>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" name="email" type="email" autocomplete="email">
+            <span id="emailError" class="error"></span>
+          </div>
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <input id="regPassword" name="password" type="password" autocomplete="new-password">
+            <span id="passwordError" class="error"></span>
+          </div>
+          <div class="field">
+            <label for="regConfirm">Confirm password</label>
+            <input id="regConfirm" name="confirmPassword" type="password" autocomplete="new-password">
+            <span id="confirmError" class="error"></span>
+          </div>
+          <button type="submit">Register</button>
+          <p id="formResult" class="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="q6-title">
+        <h2 id="q6-title">Q6 · Bubbling and Capturing</h2>
+        <p class="description">Click any nested box. The order is printed in the browser console and here.</p>
+        <div id="grandparent" class="nested">Grandparent
+          <div id="parent" class="nested parent">Parent
+            <div id="child" class="nested child">Child</div>
+          </div>
+        </div>
+        <ol id="eventOrder" class="console-output" aria-live="polite">
+          <li>Click a box to see the event order.</li>
+        </ol>
+      </section>
+
+      <section class="card" aria-labelledby="q7-title">
+        <h2 id="q7-title">Q7 · Dynamic To-Do List</h2>
+        <p class="description">Add tasks, mark them complete, or delete them. Actions are handled by the list's single click listener.</p>
+        <form id="todoForm" class="todo-form">
+          <input id="todoInput" type="text" aria-label="New task" placeholder="Add a task" required>
+          <button type="submit">Add</button>
+        </form>
+        <ul id="taskList" class="task-list" aria-label="Tasks"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="q8-title">
+        <h2 id="q8-title">Q8 · Keyboard Shortcut Application</h2>
+        <p class="description">Use the shortcuts anywhere on this page.</p>
+        <label for="shortcutInput" class="field">Text input
+          <input id="shortcutInput" type="text" placeholder="Escape clears this field">
+        </label>
+        <div class="row">
+          <button id="darkModeButton" class="secondary" type="button">Toggle dark mode</button>
+        </div>
+        <p id="shortcutStatus" class="status" aria-live="polite">Ready.</p>
+        <div class="shortcut-hints">
+          <span><kbd>Ctrl</kbd> + <kbd>S</kbd> Save</span>
+          <span><kbd>Ctrl</kbd> + <kbd>D</kbd> Toggle dark mode</span>
+          <span><kbd>Esc</kbd> Clear the text input</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="q9-title">
+        <h2 id="q9-title">Q9 · Image Gallery</h2>
+        <p class="description">Select an image for a larger preview, then use Previous and Next.</p>
+        <div id="gallery" class="gallery">
+          <button class="gallery-item" type="button" data-index="0" aria-label="Open mountain image">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80" alt="Mountain landscape">
+          </button>
+          <button class="gallery-item" type="button" data-index="1" aria-label="Open lake image">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=500&q=80" alt="Lake beneath mountains">
+          </button>
+          <button class="gallery-item" type="button" data-index="2" aria-label="Open valley image">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=500&q=80" alt="Green mountain valley">
+          </button>
+          <button class="gallery-item" type="button" data-index="3" aria-label="Open forest image">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=500&q=80" alt="Sunlit forest">
+          </button>
+          <button class="gallery-item" type="button" data-index="4" aria-label="Open mountain range image">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=500&q=80" alt="Mountain range at sunrise">
+          </button>
+          <button class="gallery-item" type="button" data-index="5" aria-label="Open wildlife image">
+            <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=500&q=80" alt="Deer in a green forest">
+          </button>
+        </div>
+        <dialog id="galleryDialog" aria-label="Image preview">
+          <img id="previewImage" class="preview-image" src="" alt="">
+          <p id="previewCaption" class="preview-caption"></p>
+          <div class="preview-controls">
+            <button id="previousImage" class="secondary" type="button">Previous</button>
+            <button id="closeGallery" class="secondary" type="button">Close</button>
+            <button id="nextImage" type="button">Next</button>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="card wide" aria-labelledby="q10-title">
+        <h2 id="q10-title">Q10 · Drag and Drop Application</h2>
+        <p class="description">Drag any box between the two zones. Each zone shows its current box count.</p>
+        <div id="dragBoard" class="drag-board">
+          <section class="drop-zone" data-zone="A" aria-label="Drop zone A">
+            <h3 class="zone-heading">Drop Zone A <span class="zone-count" id="countA">0 boxes</span></h3>
+            <div class="drag-boxes">
+              <button class="drag-box" type="button" draggable="true" id="box1">Box 1</button>
+              <button class="drag-box" type="button" draggable="true" id="box2">Box 2</button>
+              <button class="drag-box" type="button" draggable="true" id="box3">Box 3</button>
+              <button class="drag-box" type="button" draggable="true" id="box4">Box 4</button>
+              <button class="drag-box" type="button" draggable="true" id="box5">Box 5</button>
+            </div>
+          </section>
+          <section class="drop-zone" data-zone="B" aria-label="Drop zone B">
+            <h3 class="zone-heading">Drop Zone B <span class="zone-count" id="countB">0 boxes</span></h3>
+            <div class="drag-boxes"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <footer>Save this file and open it in a browser to run the examples.</footer>
+  </main>
+
+  <script>
+    // Q1: Decrease is clamped to zero, so the negative style is unreachable.
+      // Q1: Decrease is clamped to zero, so the negative style is unreachable.
+    let counter = 0;
+    const counterValue = document.querySelector("#counterValue");
+
+    function renderCounter() {
+      counterValue.textContent = counter;
+      counterValue.className =
+        `counter ${counter > 0 ? "positive" : counter < 0 ? "negative" : "zero"}`;
+      document.querySelector("#metricCounter").textContent = counter;
+    }
+
+    document.querySelector("#increaseButton").addEventListener("click", () => {
+      counter++;
+      renderCounter();
+    });
+
+    document.querySelector("#decreaseButton").addEventListener("click", () => {
+      counter = Math.max(0, counter - 1);
+      renderCounter();
+    });
+
+    document.querySelector("#resetButton").addEventListener("click", () => {
+      counter = 0;
+      renderCounter();
+    });
+
+      // Q2: Move the box with arrow keys, clamped to the play area's dimensions.
+    const gameArea = document.querySelector("#gameArea");
+    const gameBox = document.querySelector("#gameBox");
+    let boxX = 0;
+    let boxY = 0;
+
+    document.addEventListener("keydown", (event) => {
+      const step = 12;
+      const maxX = Math.max(0, gameArea.clientWidth - gameBox.offsetWidth);
+      const maxY = Math.max(0, gameArea.clientHeight - gameBox.offsetHeight);
+
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+        boxY = Math.max(0, boxY - step);
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        boxY = Math.min(maxY, boxY + step);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        boxX = Math.max(0, boxX - step);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        boxX = Math.min(maxX, boxX + step);
+      }
+
+      gameBox.style.left = `${boxX}px`;
+      gameBox.style.top = `${boxY}px`;
+      document.querySelector("#gamePosition").textContent = `Position: ${boxX}, ${boxY}`;
+    });
+
+    window.addEventListener("resize", () => {
+      boxX = Math.min(boxX, Math.max(0, gameArea.clientWidth - gameBox.offsetWidth));
+      boxY = Math.min(boxY, Math.max(0, gameArea.clientHeight - gameBox.offsetHeight));
+      gameBox.style.left = `${boxX}px`;
+      gameBox.style.top = `${boxY}px`;
+      document.querySelector("#gamePosition").textContent = `Position: ${boxX}, ${boxY}`;
+    });
+
+    // Q3: Delay the single-click result so a double click can cancel it.
+      let singleClickTimer;
+      const clickResult = document.querySelector("#clickResult");
+      const clickButton = document.querySelector("#clickDetectButton");
+
+      clickButton.addEventListener("click", () => {
+      clearTimeout(singleClickTimer);
+      singleClickTimer = setTimeout(() => {
+        clickResult.textContent = "Single Click";
+      }, 280);
+    });
+
+    clickButton.addEventListener("dblclick", () => {
+      clearTimeout(singleClickTimer);
+      clickResult.textContent = "Double Click";
+    });
+
+      // Q4: All four character types plus 8 characters is Strong.
+    const strengthPassword = document.querySelector("#strengthPassword");
+    const strengthResult = document.querySelector("#strengthResult");
+
+    strengthPassword.addEventListener("input", () => {
+      const value = strengthPassword.value;
+      const rules = {
+        upper: /[A-Z]/.test(value),
+        lower: /[a-z]/.test(value),
+        number: /[0-9]/.test(value),
+        special: /[^A-Za-z0-9]/.test(value),
+        length: value.length >= 8
+      };
+
+      document.querySelectorAll("#strengthChecks li").forEach((item) => {
+        item.classList.toggle("met", rules[item.dataset.rule]);
+      });
+
+      const variety = ["upper", "lower", "number", "special"]
+        .filter((rule) => rules[rule]).length;
+
+      const level = value.length === 0 || variety <= 1
+        ? "Weak"
+        : variety === 4 && rules.length
+          ? "Strong"
+          : "Medium";
+
+      strengthResult.textContent = level;
+      strengthResult.className = `strength ${level.toLowerCase()}`;
+    });
+
+
+    // Q5: Validate all fields on submit and show field-level errors.
+document.querySelector("#registrationForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = document.querySelector("#regName").value.trim();
+      const email = document.querySelector("#regEmail").value.trim();
+      const password = document.querySelector("#regPassword").value;
+      const confirm = document.querySelector("#regConfirm").value;
+
+      const errors = {
+        name: name ? "" : "Please enter your name.",
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+          ? ""
+          : "Enter a valid email address.",
+        password: password.length >= 8
+          ? ""
+          : "Password must be at least 8 characters.",
+        confirm: confirm && confirm === password
+          ? ""
+          : "Passwords must match."
+      };
+
+      document.querySelector("#nameError").textContent = errors.name;
+      document.querySelector("#emailError").textContent = errors.email;
+      document.querySelector("#passwordError").textContent = errors.password;
+      document.querySelector("#confirmError").textContent = errors.confirm;
+
+      const valid = Object.values(errors).every((message) => message === "");
+      document.querySelector("#formResult").textContent = valid
+        ? "Registration form validated successfully."
+        : "";
+    });
+
+ // Q6: Log capture and bubbling order to the console and page.
+ const eventOrder =document.querySelector("#eventOrder");
+ const nestedNodes =[
+  ["Grandparent", document.querySelector("#grandparent")],
+  ["Parent", document.querySelector("#parent")],
+  ["Child", document.querySelector("#child")],
+ ];
+ 
+ let eventLines=[];
+
+ function recordPhase(name, phase){
+  const line =`${phase}:${name}`;
+  console.log(line);
+  eventLines.push(line);
+  eventOrder.innerHTML = "";
+
+  eventLines.slice(-12).forEach((entry) => {
+    const li = document.createElement("li");
+    li.textContent = entry;
+    eventOrder.append(li);
+  });
+ }
+
+ nestedNodes.forEach(([name, node]) => {
+  node.addEventListener("click", () => recordPhase(name, "Capturing"), true);
+
+  node.addEventListener("click",() => recordPhase(name,"Bubbling"));
+ });
+
+    // Q7: One delegated click listener on the UL handles complete/delete actions.
+    const todoForm = document.querySelector("#todoForm");
+    const todoInput = document.querySelector("#todoInput");
+    const taskList = document.querySelector("#taskList");
+    let taskNumber = 0;
+
+    todoForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const taskText = todoInput.value.trim();
+      if (!taskText) return;
+
+      const li = document.createElement("li");
+      const text = document.createElement("span");
+      text.className = "task-text";
+      text.textContent = taskText;
+
+      const complete = document.createElement("button");
+      complete.type = "button";
+      complete.className = "secondary";
+      complete.dataset.action = "complete";
+      complete.textContent = "Complete";
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "danger";
+      remove.dataset.action = "delete";
+      remove.textContent = "Delete";
+
+      li.dataset.taskId = String(++taskNumber);
+      li.append(text, complete, remove);
+      taskList.append(li);
+      todoInput.value = "";
+      todoInput.focus();
+      updateTaskMetrics();
+    });
+
+    taskList.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button || !taskList.contains(button)) return;
+
+      const task = button.closest("li");
+
+      if (button.dataset.action === "delete") {
+        task.remove();
+      }
+
+      if (button.dataset.action === "complete") {
+        const completed = task.classList.toggle("completed");
+        button.textContent = completed ? "Undo" : "Complete";
+        button.setAttribute("aria-pressed", String(completed));
+      }
+
+      updateTaskMetrics();
+    });
+
+    function updateTaskMetrics() {
+      document.querySelector("#metricTasks").textContent =
+        taskList.querySelectorAll("li").length;
+      document.querySelector("#metricCompleted").textContent =
+        taskList.querySelectorAll("li.completed").length;
+    }
+
+    // Q8: Prevent browser defaults for Ctrl+S and Ctrl+D.
+    const shortcutInput = document.querySelector("#shortcutInput");
+    const shortcutStatus = document.querySelector("#shortcutStatus");
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      shortcutStatus.textContent =
+        `Dark mode ${document.body.classList.contains("dark-mode") ? "on" : "off"}.`;
+    }
+
+    document.querySelector("#darkModeButton")
+      .addEventListener("click", toggleDarkMode);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.ctrlKey && event.key.toLowerCase() === "s") {
+        event.preventDefault();
+        shortcutStatus.textContent = "Saved Successfully";
+      } else if (event.ctrlKey && event.key.toLowerCase() === "d") {
+        event.preventDefault();
+        toggleDarkMode();
+      } else if (event.key === "Escape" && document.activeElement === shortcutInput) {
+        shortcutInput.value = "";
+        shortcutStatus.textContent = "Input cleared.";
+      }
+    });
+
+    // Q9: Preview images with Previous/Next navigation and Escape to close.
+    const galleryImages = [...document.querySelectorAll("#gallery img")];
+    const galleryDialog = document.querySelector("#galleryDialog");
+    const previewImage = document.querySelector("#previewImage");
+    const previewCaption = document.querySelector("#previewCaption");
+    let currentImage = 0;
+
+    function showImage(index) {
+      currentImage = (index + galleryImages.length) % galleryImages.length;
+      const source = galleryImages[currentImage];
+      previewImage.src = source.src.replace(/w=500/, "w=1400");
+      previewImage.alt = source.alt;
+      previewCaption.textContent =
+        `${source.alt} (${currentImage + 1} of ${galleryImages.length})`;
+    }
+
+    document.querySelector("#gallery").addEventListener("click", (event) => {
+      const item = event.target.closest(".gallery-item");
+      if (!item) return;
+      showImage(Number(item.dataset.index));
+      galleryDialog.showModal();
+    });
+
+    document.querySelector("#previousImage")
+      .addEventListener("click", () => showImage(currentImage - 1));
+
+    document.querySelector("#nextImage")
+      .addEventListener("click", () => showImage(currentImage + 1));
+
+    document.querySelector("#closeGallery")
+      .addEventListener("click", () => galleryDialog.close());
+
+    galleryDialog.addEventListener("click", (event) => {
+      if (event.target === galleryDialog) galleryDialog.close();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (galleryDialog.open && event.key === "Escape") galleryDialog.close();
+      if (galleryDialog.open && event.key === "ArrowLeft") showImage(currentImage - 1);
+      if (galleryDialog.open && event.key === "ArrowRight") showImage(currentImage + 1);
+    });
+
+    // Q10: Drag boxes between zones and update the counts.
+    const dragBoard = document.querySelector("#dragBoard");
+    let draggedBoxId = null;
+
+    dragBoard.addEventListener("dragstart", (event) => {
+      const box = event.target.closest(".drag-box");
+      if (!box) return;
+
+      draggedBoxId = box.id;
+      box.classList.add("dragging");
+      event.dataTransfer.setData("text/plain", box.id);
+      event.dataTransfer.effectAllowed = "move";
+    });
+
+    dragBoard.addEventListener("dragend", (event) => {
+      const box = event.target.closest(".drag-box");
+      if (box) box.classList.remove("dragging");
+      draggedBoxId = null;
+      updateCounts();
+    });
+
+    document.querySelectorAll(".drop-zone").forEach((zone) => {
+      zone.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+        zone.classList.add("over");
+      });
+
+      zone.addEventListener("dragleave", (event) => {
+        if (!zone.contains(event.relatedTarget)) zone.classList.remove("over");
+      });
+
+      zone.addEventListener("drop", (event) => {
+        event.preventDefault();
+        zone.classList.remove("over");
+
+        const id = event.dataTransfer.getData("text/plain") || draggedBoxId;
+        const box = id && document.getElementById(id);
+        const destination = zone.querySelector(".drag-boxes");
+
+        if (box && destination) destination.append(box);
+        updateCounts();
+      });
+    });
+
+    function updateCounts() {
+      let zoneBCount = 0;
+
+      ["A", "B"].forEach((zoneName) => {
+        const zone = document.querySelector(`[data-zone="${zoneName}"]`);
+        const count = zone.querySelectorAll(".drag-box").length;
+
+        document.querySelector(`#count${zoneName}`).textContent =
+          `${count} ${count === 1 ? "box" : "boxes"}`;
+
+        if (zoneName === "B") zoneBCount = count;
+      });
+
+      document.querySelector("#metricMoved").textContent = `${zoneBCount} / 5`;
+    }
+
+    updateCounts();
+
+  </script>
+</body>
+</html>
+
