@@ -16,7 +16,7 @@ const topBtn = document.querySelector("#topBtn");
 const projects = [
   {
     title: "Admin Dashboard",
-    file: "HTML/admindashboard.html",
+    file: "./html/admindashboard.html",
     category: "CSS3",
     filter: "design",
     icon: "fa-solid fa-chart-line",
@@ -24,7 +24,7 @@ const projects = [
   },
   {
     title: "Bank Website",
-    file: "HTML/bankwebsite.html",
+    file: "./html/bankwebsite.html",
     category: "website",
     filter: "website",
     icon: "fa-solid fa-building-columns",
@@ -32,7 +32,7 @@ const projects = [
   },
   {
     title: "User Dashboard",
-    file: "HTML/dashboard.html",
+    file: "./html/dashboard.html",
     category: "javascript",
     filter: "javascript",
     icon: "fa-solid fa-gauge-high",
@@ -40,7 +40,7 @@ const projects = [
   },
   {
     title: "DOM Events",
-    file: "HTML/DomEvents.html",
+    file: "./html/DomEvents.html",
     category: "javascript",
     filter: "javascript",
     icon: "fa-solid fa-bolt",
@@ -48,7 +48,7 @@ const projects = [
   },
   {
     title: "News Website",
-    file: "HTML/news.html",
+    file: "./html/news.html",
     category: "website",
     filter: "website",
     icon: "fa-solid fa-newspaper",
@@ -56,7 +56,7 @@ const projects = [
   },
   {
     title: "Raksha Bandhan",
-    file: "HTML/rakshabandhan.html",
+    file: "./html/rakshabandhan.html",
     category: "design",
     filter: "design",
     icon: "fa-solid fa-heart",
@@ -64,7 +64,7 @@ const projects = [
   },
   {
     title: "Responsive Website",
-    file: "HTML/responsivewebpage.html",
+    file: "./html/responsivewebpage.html",
     category: "website",
     filter: "website",
     icon: "fa-solid fa-mobile-screen",
@@ -72,7 +72,7 @@ const projects = [
   },
   {
     title: "CSS Transform",
-    file: "HTML/transform.html",
+    file: "./html/transform.html",
     category: "design",
     filter: "design",
     icon: "fa-solid fa-wand-magic-sparkles",
@@ -92,21 +92,21 @@ function displayProjects(projectArray) {
     card.setAttribute("aria-label", "Open project " + project.title);
 
     card.innerHTML = `
-            <div class="project-thumb">
-                <i class="${project.icon}"></i>
-            </div>
+      <div class="project-thumb">
+        <i class="${project.icon}"></i>
+      </div>
 
-            <div class="project-info">
-                <span class="project-category">${project.category}</span>
-                <h3>${project.title}</h3>
-                <p>${project.description}</p>
+      <div class="project-info">
+        <span class="project-category">${project.category}</span>
+        <h3>${project.title}</h3>
+        <p>${project.description}</p>
 
-                <span class="project-open">
-                    Open Project
-                    <i class="fa-solid fa-arrow-right"></i>
-                </span>
-            </div>
-        `;
+        <span class="project-open">
+          Open Project
+          <i class="fa-solid fa-arrow-right"></i>
+        </span>
+      </div>
+    `;
 
     projectsGrid.appendChild(card);
   });
@@ -193,7 +193,6 @@ function typeAnimation() {
 
   if (!isDeleting) {
     typingElement.textContent = currentRole.substring(0, letterIndex + 1);
-
     letterIndex++;
 
     if (letterIndex === currentRole.length) {
@@ -203,7 +202,6 @@ function typeAnimation() {
     }
   } else {
     typingElement.textContent = currentRole.substring(0, letterIndex - 1);
-
     letterIndex--;
 
     if (letterIndex === 0) {
