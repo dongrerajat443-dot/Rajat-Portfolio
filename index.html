@@ -1,530 +1,374 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Rajat Dongre | Portfolio</title>
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
 
-</head>
-
-<body>
-
-    <!-- ================= NAVBAR ================= -->
-
+  <body>
     <header>
-        <nav class="navbar" aria-label="Main navigation">
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="#home" class="logo" aria-label="Rajat Dongre - Home">
+          <img
+            src="../image/rajat-dark-logo.png"
+            alt="Rajat - Python Full Stack Developer"
+            class="logo-light"
+          />
 
-            <!-- LEFT SIDE: LOGO -->
-            <a href="#home" class="logo" aria-label="Rajat Dongre - Home">
+          <img
+            src="../image/rajat-light-logo.png"
+            alt="Rajat - Python Full Stack Developer"
+            class="logo-dark"
+          />
+        </a>
 
-                <!-- Dark theme logo -->
-                <img src="../image/rajat-dark-logo.png"
-                    alt="Rajat - Python Full Stack Developer"
-                    class="logo-light">
+        <div class="nav-right">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
 
-                <!-- Light theme logo -->
-                <img src="../image/rajat-light-logo.png"
-                    alt="Rajat - Python Full Stack Developer"
-                    class="logo-dark">
+          <div class="nav-buttons">
+            <button
+              id="themeBtn"
+              class="icon-btn"
+              type="button"
+              aria-label="Toggle theme"
+            >
+              <i class="fa-solid fa-moon"></i>
+            </button>
 
-            </a>
-
-            <!-- RIGHT SIDE: NAVIGATION -->
-            <div class="nav-right">
-
-                <ul class="nav-links" id="navLinks">
-
-                    <li>
-                        <a href="#home" class="nav-link">Home</a>
-                    </li>
-
-                    <li>
-                        <a href="#about" class="nav-link">About</a>
-                    </li>
-
-                    <li>
-                        <a href="#skills" class="nav-link">Skills</a>
-                    </li>
-
-                    <li>
-                        <a href="#projects" class="nav-link">Projects</a>
-                    </li>
-
-                    <li>
-                        <a href="#contact" class="nav-link">Contact</a>
-                    </li>
-
-                </ul>
-
-                <!-- THEME AND MENU BUTTONS -->
-                <div class="nav-buttons">
-
-                    <button id="themeBtn" class="icon-btn"
-                        type="button" aria-label="Toggle theme">
-
-                        <i class="fa-solid fa-moon"></i>
-
-                    </button>
-
-                    <button id="menuBtn" class="icon-btn menu-btn"
-                        type="button"
-                        aria-label="Toggle navigation menu"
-                        aria-controls="navLinks"
-                        aria-expanded="false">
-
-                        <i class="fa-solid fa-bars"></i>
-
-                    </button>
-
-                </div>
-
-            </div>
-
-        </nav>
+            <button
+              id="menuBtn"
+              class="icon-btn menu-btn"
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-controls="navLinks"
+              aria-expanded="false"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
     </header>
 
-    <!-- ================= HERO SECTION ================= -->
-
     <section class="hero" id="home">
-
-        <div class="hero-container">
-
-            <div class="hero-content reveal">
-
-                <p class="small-title">HELLO, I'M</p>
-
-                <h1>Rajat <span>Dongre</span></h1>
-
-                <h2>
-                    Python Full Stack <span id="typing"></span>
-                </h2>
-
-                <p class="hero-description">
-                    Entry-level developer passionate about creating interactive,
-                    responsive and user-friendly web applications using modern
-                    web technologies.
-                </p>
-
-                <div class="hero-btns">
-
-                    <a href="#projects" class="btn primary-btn">
-                        Explore Projects
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-
-                    <a href="#contact" class="btn outline-btn">
-                        Contact Me
-                    </a>
-
-                </div>
-
-                <div class="social-icons">
-
-                    <a href="https://github.com/dongrerajat443-dot"
-                        target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-github"></i>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/rajat-dongre280021327"
-                        target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-linkedin"></i>
-                    </a>
-
-                    <a href="mailto:dongrerajat443@gmail.com">
-                        <i class="fa-solid fa-envelope"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="hero-image reveal">
-
-                <div class="profile-border">
-                    <img src="../image/Photo.jpg" alt="Rajat Dongre">
-                </div>
-
-                <div class="floating floating-one">
-                    <i class="fa-brands fa-js"></i>
-                    JavaScript
-                </div>
-
-                <div class="floating floating-two">
-                    <i class="fa-brands fa-python"></i>
-                    Python
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= ABOUT SECTION ================= -->
-
-    <section class="section about" id="about">
-
-        <div class="container">
-
-            <div class="section-title reveal">
-
-                <p>INTRODUCTION</p>
-                <h2>About <span>Me</span></h2>
-
-            </div>
-
-            <div class="about-grid">
-
-                <div class="about-image reveal">
-                    <img src="../image/Photo.jpg" alt="Rajat">
-                </div>
-
-                <div class="about-text reveal">
-
-                    <h3>Python Full Stack Developer</h3>
-
-                    <p>
-                        I am an entry-level Python Full Stack Developer with
-                        a strong interest in software development and web technologies.
-                    </p>
-
-                    <p>
-                        I have a foundation in Python, JavaScript, HTML5,
-                        CSS3 and SQL. I enjoy creating web interfaces,
-                        solving problems and learning new technologies.
-                    </p>
-
-                    <p>
-                        Currently improving my development skills through
-                        practical projects and hands-on training.
-                    </p>
-
-                    <div class="details">
-
-                        <div>
-                            <span>Name</span>
-                            <p>Rajat Dongre</p>
-                        </div>
-
-                        <div>
-                            <span>Education</span>
-                            <p>M.Com</p>
-                        </div>
-
-                        <div>
-                            <span>Location</span>
-                            <p>Nagpur, India</p>
-                        </div>
-
-                        <div>
-                            <span>Email</span>
-                            <p>dongrerajat443@gmail.com</p>
-                        </div>
-
-                    </div>
-
-                    <a href="#contact" class="btn primary-btn">
-                        Hire Me
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= SKILLS SECTION ================= -->
-
-    <section class="section skills" id="skills">
-
-        <div class="container">
-
-            <div class="section-title reveal">
-
-                <p>MY EXPERTISE</p>
-                <h2>Technical <span>Skills</span></h2>
-
-            </div>
-
-            <div class="skills-grid">
-
-                <div class="skill-card reveal">
-                    <i class="fa-brands fa-html5 html"></i>
-                    <h3>HTML5</h3>
-                    <p>Semantic structure and webpage development</p>
-                </div>
-
-                <div class="skill-card reveal">
-                    <i class="fa-brands fa-css3-alt css"></i>
-                    <h3>CSS3</h3>
-                    <p>Responsive styling and modern UI</p>
-                </div>
-
-                <div class="skill-card reveal">
-                    <i class="fa-brands fa-js js"></i>
-                    <h3>JavaScript</h3>
-                    <p>DOM manipulation and event handling</p>
-                </div>
-
-                <div class="skill-card reveal">
-                    <i class="fa-brands fa-python python"></i>
-                    <h3>Python</h3>
-                    <p>Programming fundamentals</p>
-                </div>
-
-                <div class="skill-card reveal">
-                    <i class="fa-solid fa-database mysql"></i>
-                    <h3>MySQL</h3>
-                    <p>Database fundamentals and queries</p>
-                </div>
-
-                <div class="skill-card reveal">
-                    <i class="fa-brands fa-github github"></i>
-                    <h3>Git & GitHub</h3>
-                    <p>Version control and repositories</p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= PROJECTS SECTION ================= -->
-
-    <section class="section projects" id="projects">
-
-        <div class="container">
-
-            <div class="section-title reveal">
-
-                <p>MY RECENT WORK</p>
-                <h2>My <span>Projects</span></h2>
-
-                <p>Click on any project card to open the website.</p>
-
-            </div>
-
-            <!-- FILTER BUTTONS -->
-
-            <div class="filters reveal">
-
-                <button class="filter-btn active" data-filter="all">
-                    All
-                </button>
-
-                <button class="filter-btn" data-filter="website">
-                    Websites
-                </button>
-
-                <button class="filter-btn" data-filter="javascript">
-                    JavaScript
-                </button>
-
-                <button class="filter-btn" data-filter="design">
-                    Design
-                </button>
-
-            </div>
-
-            <!-- PROJECT CARDS -->
-            <div class="projects-grid" id="projectsGrid"></div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= EDUCATION SECTION ================= -->
-
-    <section class="section education" id="education">
-
-        <div class="container">
-
-            <div class="section-title reveal">
-
-                <p>MY JOURNEY</p>
-                <h2>Education & <span>Training</span></h2>
-
-            </div>
-
-            <div class="timeline">
-
-                <div class="timeline-card reveal">
-
-                    <span>2022</span>
-
-                    <h3>Master of Commerce (M.Com)</h3>
-
-                    <h4>RTMNU University</h4>
-
-                </div>
-
-                <div class="timeline-card reveal">
-
-                    <span>Currently Pursuing</span>
-
-                    <h3>Python Full Stack Development</h3>
-
-                    <h4>Edverciity, Nagpur</h4>
-
-                    <p>
-                        Python, HTML, CSS, JavaScript, SQL and web development.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= CONTACT SECTION ================= -->
-
-    <section class="section contact" id="contact">
-
-        <div class="container">
-
-            <div class="section-title reveal">
-
-                <p>GET IN TOUCH</p>
-                <h2>Contact <span>Me</span></h2>
-
-            </div>
-
-            <div class="contact-grid">
-
-                <div class="contact-info reveal">
-
-                    <div class="contact-card">
-
-                        <i class="fa-solid fa-envelope"></i>
-
-                        <div>
-                            <h3>Email</h3>
-                            <p>dongrerajat443@gmail.com</p>
-                        </div>
-
-                    </div>
-
-                    <div class="contact-card">
-
-                        <i class="fa-solid fa-phone"></i>
-
-                        <div>
-                            <h3>Phone</h3>
-                            <p>+91 9309573869</p>
-                        </div>
-
-                    </div>
-
-                    <div class="contact-card">
-
-                        <i class="fa-solid fa-location-dot"></i>
-
-                        <div>
-                            <h3>Location</h3>
-                            <p>Nagpur, Maharashtra</p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- CONTACT FORM -->
-
-                <form id="contactForm" class="contact-form reveal">
-
-                    <input type="text"
-                        id="name"
-                        placeholder="Your Name">
-
-                    <input type="email"
-                        id="email"
-                        placeholder="Your Email">
-
-                    <input type="text"
-                        id="subject"
-                        placeholder="Subject">
-
-                    <textarea id="message"
-                        rows="5"
-                        placeholder="Your Message"></textarea>
-
-                    <button type="submit" class="btn primary-btn">
-
-                        Send Message
-                        <i class="fa-solid fa-paper-plane"></i>
-
-                    </button>
-
-                    <p id="formMessage"></p>
-
-                </form>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <div class="footer-content">
-
-            <a href="#home" class="logo">
-                Rajat<span>.</span>
+      <div class="hero-container">
+        <div class="hero-content reveal">
+          <p class="small-title">HELLO, I'M</p>
+
+          <h1>Rajat <span>Dongre</span></h1>
+
+          <h2>Python Full Stack <span id="typing"></span></h2>
+
+          <p class="hero-description">
+            Entry-level developer passionate about creating interactive,
+            responsive and user-friendly web applications using modern web
+            technologies.
+          </p>
+
+          <div class="hero-btns">
+            <a href="#projects" class="btn primary-btn">
+              Explore Projects
+              <i class="fa-solid fa-arrow-right"></i>
             </a>
 
-            <p>Designed & Developed by Rajat Dongre</p>
+            <a href="#contact" class="btn outline-btn"> Contact Me </a>
+          </div>
 
-            <div class="social-icons">
+          <div class="social-icons">
+            <a
+              href="https://github.com/dongrerajat443-dot"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-github"></i>
+            </a>
 
-                <a href="https://github.com/dongrerajat443-dot"
-                    target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github"></i>
-                </a>
+            <a
+              href="https://www.linkedin.com/in/rajat-dongre280021327"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-linkedin"></i>
+            </a>
 
-                <a href="https://www.linkedin.com/in/rajat-dongre280021327"
-                    target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-
-            </div>
-
-            <p class="copyright">
-                © <span id="year"></span> Rajat Dongre
-            </p>
-
+            <a href="mailto:dongrerajat443@gmail.com">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+          </div>
         </div>
 
+        <div class="hero-image reveal">
+          <div class="profile-border">
+            <img src="../image/Photo.jpg" alt="Rajat Dongre" />
+          </div>
+
+          <div class="floating floating-one">
+            <i class="fa-brands fa-js"></i>
+            JavaScript
+          </div>
+
+          <div class="floating floating-two">
+            <i class="fa-brands fa-python"></i>
+            Python
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-title reveal">
+          <p>INTRODUCTION</p>
+          <h2>About <span>Me</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-image reveal">
+            <img src="../image/Photo.jpg" alt="Rajat" />
+          </div>
+
+          <div class="about-text reveal">
+            <h3>Python Full Stack Developer</h3>
+
+            <p>
+              I am an entry-level Python Full Stack Developer with a strong
+              interest in software development and web technologies.
+            </p>
+
+            <p>
+              I have a foundation in Python, JavaScript, HTML5, CSS3 and SQL. I
+              enjoy creating web interfaces, solving problems and learning new
+              technologies.
+            </p>
+
+            <p>
+              Currently improving my development skills through practical
+              projects and hands-on training.
+            </p>
+
+            <div class="details">
+              <div>
+                <span>Name</span>
+                <p>Rajat Dongre</p>
+              </div>
+
+              <div>
+                <span>Education</span>
+                <p>M.Com</p>
+              </div>
+
+              <div>
+                <span>Location</span>
+                <p>Nagpur, India</p>
+              </div>
+
+              <div>
+                <span>Email</span>
+                <p>dongrerajat443@gmail.com</p>
+              </div>
+            </div>
+
+            <a href="#contact" class="btn primary-btn">Hire Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="container">
+        <div class="section-title reveal">
+          <p>MY EXPERTISE</p>
+          <h2>Technical <span>Skills</span></h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <i class="fa-brands fa-html5 html"></i>
+            <h3>HTML5</h3>
+            <p>Semantic structure and webpage development</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <i class="fa-brands fa-css3-alt css"></i>
+            <h3>CSS3</h3>
+            <p>Responsive styling and modern UI</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <i class="fa-brands fa-js js"></i>
+            <h3>JavaScript</h3>
+            <p>DOM manipulation and event handling</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <i class="fa-brands fa-python python"></i>
+            <h3>Python</h3>
+            <p>Programming fundamentals</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <i class="fa-solid fa-database mysql"></i>
+            <h3>MySQL</h3>
+            <p>Database fundamentals and queries</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <i class="fa-brands fa-github github"></i>
+            <h3>Git &amp; GitHub</h3>
+            <p>Version control and repositories</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section-title reveal">
+          <p>MY RECENT WORK</p>
+          <h2>My <span>Projects</span></h2>
+          <p>Click on any project card to open the website.</p>
+        </div>
+
+        <div class="filters reveal">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="website">Websites</button>
+          <button class="filter-btn" data-filter="javascript">
+            JavaScript
+          </button>
+          <button class="filter-btn" data-filter="design">Design</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section education" id="education">
+      <div class="container">
+        <div class="section-title reveal">
+          <p>MY JOURNEY</p>
+          <h2>Education &amp; <span>Training</span></h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-card reveal">
+            <span>2022</span>
+            <h3>Master of Commerce (M.Com)</h3>
+            <h4>RTMNU University</h4>
+          </div>
+
+          <div class="timeline-card reveal">
+            <span>Currently Pursuing</span>
+            <h3>Python Full Stack Development</h3>
+            <h4>Edverciity, Nagpur</h4>
+            <p>Python, HTML, CSS, JavaScript, SQL and web development.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-title reveal">
+          <p>GET IN TOUCH</p>
+          <h2>Contact <span>Me</span></h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-card">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <h3>Email</h3>
+                <p>dongrerajat443@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <h3>Phone</h3>
+                <p>+91 9309573869</p>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <h3>Location</h3>
+                <p>Nagpur, Maharashtra</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form reveal">
+            <input type="text" id="name" placeholder="Your Name" />
+            <input type="email" id="email" placeholder="Your Email" />
+            <input type="text" id="subject" placeholder="Subject" />
+
+            <textarea
+              id="message"
+              rows="5"
+              placeholder="Your Message"
+            ></textarea>
+
+            <button type="submit" class="btn primary-btn">
+              Send Message
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+            <p id="formMessage"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <a href="#home" class="logo">Rajat<span>.</span></a>
+
+        <p>Designed &amp; Developed by Rajat Dongre</p>
+
+        <div class="social-icons">
+          <a
+            href="https://github.com/dongrerajat443-dot"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-github"></i>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/rajat-dongre280021327"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+        </div>
+
+        <p class="copyright">© <span id="year"></span> Rajat Dongre</p>
+      </div>
     </footer>
 
-    <!-- BACK TO TOP BUTTON -->
-
     <button id="topBtn" class="top-btn" aria-label="Back to top">
-
-        <i class="fa-solid fa-arrow-up"></i>
-
+      <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <!-- JAVASCRIPT -->
-
     <script src="script.js"></script>
-
-</body>
-
+  </body>
 </html>
